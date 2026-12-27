@@ -158,3 +158,4 @@ RAG kullanılmıyor: aranacak bir belge yığını yok, eklemek yapay olurdu.
 - Videoya İK okuma sahneleri eklendi. Görüntüler gerçek okuma kodunun uydurma verili örnek sayfada çalıştırılmasıyla üretildi (video/mock_ik.py).
 - README'ye deneme komutu, Görev Zamanlayıcı ve Gmail kurulumu eklendi. Uçtan uca gerçek gönderim (Gmail) kullanıcının bilgisayarında denendi, mail ulaştı.
 - Teslim öncesi kontrol: belgelerden ve testlerden gerçek izin tarihleri çıkarıldı; PROGRESS plan bölümü son hâle göre güncellendi.
+- 28 Aralık: README'ye araçların seçilme gerekçeleri eklendi (teslim koşulu).

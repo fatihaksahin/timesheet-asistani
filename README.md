@@ -53,6 +53,21 @@ Kontrol: `Get-ScheduledTask -TaskName "Timesheet"`. Kaldırma: `Unregister-Sched
 | Control | Observability | `data/trace.jsonl`, arayüzde İzleme sekmesi |
 | Control | Evaluation | `evals/` |
 
+## Araçlar ve neden seçildikleri
+| Araç | Neden |
+|---|---|
+| Google ADK | Agent için araç, callback ve Skill desteğini birlikte veriyor. Plan Claude Agent SDK ile başladı, Gemini'ye geçilince değişti. |
+| Gemini API | Ücretsiz katmanı var. Ölçümde `gemini-3.5-flash-lite` kullanıldı; günlük istek sınırı 44 cümlelik ölçüme yetiyordu. |
+| ADK callback'leri (hook) | İzin verilmeyen araç çağrısını modelin sözüne bırakmadan kodda engelliyor ve her çağrıyı kaydediyor. |
+| Skill | Doldurma kuralları koddan ve ana talimattan ayrı, tek dosyada duruyor. |
+| Streamlit | Arayüz yalnızca Python ile yazılıyor, ayrı bir ön yüz gerekmiyor. |
+| Playwright | İzin geçmişi İK'nın web sayfasında. Adımlar her seferinde aynı olduğu için yapay zekâlı tarayıcı agent'ı yerine sabit betik: tekrarlanabilir, sayfa verisi modele gitmiyor. |
+| uv | Python sürümünü ve paketleri kendisi kuruyor; proje tek komutla başlıyor. |
+| HyperFrames | Videoyu HTML'den üretiyor; yapay zekâ sahneleri kod olarak yazabiliyor, video yeniden üretilebiliyor. |
+| Claude (geliştirme agent'ı) | Plan, kod, testler, belgeler ve video kaynağı onunla birlikte hazırlandı. |
+
+Kullanılmayanlar: **RAG** (aranacak bir belge yığını yok) ve **MCP** (üç küçük araç için ayrı sunucu gereksizdi, doğrudan ADK fonksiyon araçları yeterli).
+
 ## Ölçülen sonuç
 44 etiketli Türkçe cümle (`evals/cases.py`), model `gemini-3.5-flash-lite`, tek çalıştırma, 27 Aralık 2026.
 
