@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+outbox/
+STOP
+data/*.json
+data/*.jsonl
+templates/*.xlsx
+evals/__pycache__/
+video/renders/
+data/*.log

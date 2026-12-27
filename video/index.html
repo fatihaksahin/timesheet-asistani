@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    body { margin: 0; background: #0e0d0c; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0e0d0c; font-family: sans-serif; color: #f4f1ea; }
+    .clip { position: absolute; inset: 0; background: #0e0d0c; }
+    h1 { position: absolute; top: 50px; left: 80px; right: 80px; margin: 0; font-size: 60px; }
+    img { position: absolute; top: 180px; left: 110px; width: 1700px; height: 690px; object-fit: contain; }
+    p { position: absolute; bottom: 60px; left: 160px; right: 160px; margin: 0; padding: 22px; text-align: center; font-size: 40px; background: #2a2724; border-radius: 16px; }
+    .card h1 { top: 380px; text-align: center; font-size: 110px; }
+    .card p { bottom: 360px; background: none; font-size: 46px; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="demo" data-start="0" data-duration="45" data-width="1920" data-height="1080">
+    <div id="s0" class="clip card" data-start="0" data-duration="4.7" data-track-index="0" style="z-index:0"><h1>Timesheet Asistanı</h1><p>Aylık timesheet'i doldurur, denetler ve mail atar</p></div>
+    <div id="s1" class="clip shot" data-start="4" data-duration="4.7" data-track-index="1" style="z-index:1"><h1>İK girişi</h1><img src="assets/ik_giris.png" alt=""><p>İK sayfasına kendisi giriş yapar (örnek sayfa, uydurma veri)</p></div>
+    <div id="s2" class="clip shot" data-start="8" data-duration="5.7" data-track-index="2" style="z-index:2"><h1>İzin geçmişi</h1><img src="assets/ik_liste.png" alt=""><p>Yalnızca onaylı izinleri okur, hiçbir şeyi değiştirmez</p></div>
+    <div id="s3" class="clip shot" data-start="13" data-duration="5.7" data-track-index="3" style="z-index:3"><h1>Gün hesabı</h1><img src="assets/ik_sonuc.png" alt=""><p>Dönüş günü sayılmaz; toplam tutmazsa mail gitmez</p></div>
+    <div id="s4" class="clip shot" data-start="18" data-duration="6.7" data-track-index="4" style="z-index:4"><h1>İzin</h1><img src="assets/izin.png" alt=""><p>İzni düz cümleyle yaz: yapay zekâ tarihe ve süreye çevirir</p></div>
+    <div id="s5" class="clip shot" data-start="24" data-duration="6.7" data-track-index="5" style="z-index:5"><h1>Ay önizleme</h1><img src="assets/onizleme.png" alt=""><p>Saatleri kurallar hesaplar, kontrol kapıları geçilmeden mail gitmez</p></div>
+    <div id="s6" class="clip shot" data-start="30" data-duration="5.7" data-track-index="6" style="z-index:6"><h1>İzleme</h1><img src="assets/izleme.png" alt=""><p>Modelin araç çağrıları ve token kullanımı kayda geçer</p></div>
+    <div id="s7" class="clip shot" data-start="35" data-duration="6.7" data-track-index="7" style="z-index:7"><h1>Ölçülen sonuç</h1><img src="assets/degerlendirme.png" alt=""><p>44 cümle: doğru 32'den 36'ya, yanlış kayıt 12'den 1'e</p></div>
+    <div id="s8" class="clip card" data-start="41" data-duration="4" data-track-index="8" style="z-index:8"><h1>uv run timesheet</h1><p>Tek komutla başlar</p></div>
+    <audio id="muzik" src="assets/music.wav" data-start="0" data-duration="45" data-track-index="10" data-volume="1"></audio>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s0 h1", {y: 40, opacity: 0}, {y: 0, opacity: 1, duration: 0.6}, 0.3);
+    tl.fromTo("#s0 p", {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: 0.6}, 0.8);
+    tl.fromTo("#s1", {opacity: 0}, {opacity: 1, duration: 0.7}, 4);
+    tl.fromTo("#s1 h1", {y: 40, opacity: 0}, {y: 0, opacity: 1, duration: 0.6}, 4.3);
+    tl.fromTo("#s1 p", {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: 0.6}, 4.8);
+    tl.fromTo("#s1 img", {scale: 0.95}, {scale: 1.02, duration: 4.7, ease: "none"}, 4);
+    tl.fromTo("#s2", {opacity: 0}, {opacity: 1, duration: 0.7}, 8);
+    tl.fromTo("#s2 h1", {y: 40, opacity: 0}, {y: 0, opacity: 1, duration: 0.6}, 8.3);
+    tl.fromTo("#s2 p", {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: 0.6}, 8.8);
+    tl.fromTo("#s2 img", {scale: 0.95}, {scale: 1.02, duration: 5.7, ease: "none"}, 8);
+    tl.fromTo("#s3", {opacity: 0}, {opacity: 1, duration: 0.7}, 13);
+    tl.fromTo("#s3 h1", {y: 40, opacity: 0}, {y: 0, opacity: 1, duration: 0.6}, 13.3);
+    tl.fromTo("#s3 p", {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: 0.6}, 13.8);
+    tl.fromTo("#s3 img", {scale: 0.95}, {scale: 1.02, duration: 5.7, ease: "none"}, 13);
+    tl.fromTo("#s4", {opacity: 0}, {opacity: 1, duration: 0.7}, 18);
+    tl.fromTo("#s4 h1", {y: 40, opacity: 0}, {y: 0, opacity: 1, duration: 0.6}, 18.3);
+    tl.fromTo("#s4 p", {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: 0.6}, 18.8);
+    tl.fromTo("#s4 img", {scale: 0.95}, {scale: 1.02, duration: 6.7, ease: "none"}, 18);
+    tl.fromTo("#s5", {opacity: 0}, {opacity: 1, duration: 0.7}, 24);
+    tl.fromTo("#s5 h1", {y: 40, opacity: 0}, {y: 0, opacity: 1, duration: 0.6}, 24.3);
+    tl.fromTo("#s5 p", {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: 0.6}, 24.8);
+    tl.fromTo("#s5 img", {scale: 0.95}, {scale: 1.02, duration: 6.7, ease: "none"}, 24);
+    tl.fromTo("#s6", {opacity: 0}, {opacity: 1, duration: 0.7}, 30);
+    tl.fromTo("#s6 h1", {y: 40, opacity: 0}, {y: 0, opacity: 1, duration: 0.6}, 30.3);
+    tl.fromTo("#s6 p", {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: 0.6}, 30.8);
+    tl.fromTo("#s6 img", {scale: 0.95}, {scale: 1.02, duration: 5.7, ease: "none"}, 30);
+    tl.fromTo("#s7", {opacity: 0}, {opacity: 1, duration: 0.7}, 35);
+    tl.fromTo("#s7 h1", {y: 40, opacity: 0}, {y: 0, opacity: 1, duration: 0.6}, 35.3);
+    tl.fromTo("#s7 p", {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: 0.6}, 35.8);
+    tl.fromTo("#s7 img", {scale: 0.95}, {scale: 1.02, duration: 6.7, ease: "none"}, 35);
+    tl.fromTo("#s8", {opacity: 0}, {opacity: 1, duration: 0.7}, 41);
+    tl.fromTo("#s8 h1", {y: 40, opacity: 0}, {y: 0, opacity: 1, duration: 0.6}, 41.3);
+    tl.fromTo("#s8 p", {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: 0.6}, 41.8);
+    tl.to("#s8", {opacity: 0, duration: 0.8}, 44.2);
+    window.__timelines["demo"] = tl;
+  </script>
+</body>
+</html>
